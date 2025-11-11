@@ -3,10 +3,169 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HTML + JS + Tailwind Workshop</title>
+    <title>Casino AU - Betting Game</title>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body
-    class="bg-gray-100 text-center min-h-screen flex flex-col items-center justify-center"
-  ></body>
+    class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen"
+  >
+    <!-- Header -->
+    <header
+      class="bg-black/50 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between"
+      >
+        <h1
+          class="text-3xl font-bold bg-gradient-to-r from-red-500 to-red-400 bg-clip-text text-transparent"
+        >
+          🎰 Casino AU
+        </h1>
+        <div class="text-right">
+          <p class="text-gray-400 text-sm">Current Balance</p>
+          <p class="text-3xl font-bold text-yellow-400">$100.00</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- Welcome Section -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
+          Try Your Luck
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+          Choose your multiplier and place your bet. Win big or learn from your
+          mistakes!
+        </p>
+      </div>
+
+      <!-- Main Game Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <!-- Bet Amount Input -->
+        <div class="lg:col-span-1">
+          <div
+            class="bg-gray-900/50 border border-gray-700 rounded-lg p-8 h-full"
+          >
+            <div class="text-center">
+              <label
+                for="bet-amount"
+                class="block text-white text-lg font-semibold mb-4"
+              >
+                💰 Choose Your Bet Amount
+              </label>
+              <div class="relative">
+                <span
+                  class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 font-semibold text-lg"
+                  >$</span
+                >
+                <input
+                  type="number"
+                  id="bet-amount"
+                  name="bet-amount"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="10"
+                  class="w-full pl-8 pr-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-center"
+                  placeholder="Enter amount"
+                />
+              </div>
+              <p class="text-gray-400 text-sm mt-3">
+                Minimum: $1 • Maximum: $100
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Cards Grid -->
+        <div class="lg:col-span-2">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Card 1: Low Risk -->
+            <div class="group">
+              <div
+                class="bg-gradient-to-br from-red-600 to-red-700 rounded-lg p-8 shadow-lg hover:shadow-2xl hover:shadow-red-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                <div class="text-center">
+                  <p class="text-gray-200 text-sm font-semibold mb-2">
+                    LOW RISK
+                  </p>
+                  <p class="text-5xl font-bold text-white mb-2">x2</p>
+                  <p class="text-red-100 text-sm mb-4">Standard payout</p>
+                  <button
+                    class="w-full bg-white text-red-600 font-bold py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-md bet-button"
+                    data-multiplier="2"
+                  >
+                    Bet Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: High Risk -->
+            <div class="group">
+              <div
+                class="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg p-8 shadow-lg hover:shadow-2xl hover:shadow-yellow-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                <div class="text-center">
+                  <p class="text-gray-800 text-sm font-semibold mb-2">
+                    HIGH REWARD
+                  </p>
+                  <p class="text-5xl font-bold text-white mb-2">x14</p>
+                  <p class="text-yellow-100 text-sm mb-4">Jackpot multiplier</p>
+                  <button
+                    class="w-full bg-gray-900 text-yellow-400 font-bold py-3 px-4 rounded-lg hover:bg-gray-800 transition-colors duration-200 shadow-md bet-button"
+                    data-multiplier="14"
+                  >
+                    Bet Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Medium Risk -->
+            <div class="group">
+              <div
+                class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg p-8 shadow-lg hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-105"
+              >
+                <div class="text-center">
+                  <p class="text-blue-100 text-sm font-semibold mb-2">
+                    BALANCED
+                  </p>
+                  <p class="text-5xl font-bold text-white mb-2">x2</p>
+                  <p class="text-blue-100 text-sm mb-4">Steady returns</p>
+                  <button
+                    class="w-full bg-white text-blue-600 font-bold py-3 px-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-md bet-button"
+                    data-multiplier="2"
+                  >
+                    Bet Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Section -->
+      <div
+        class="bg-gray-900/50 border border-gray-700 rounded-lg p-6 text-center"
+      >
+        <p class="text-gray-400">
+          <span class="text-yellow-400 font-semibold">⚠️ Remember:</span> Higher
+          multipliers mean higher risk. Play responsibly!
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-700 mt-16 py-8 bg-black/50">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm"
+      >
+        <p>This is a practice betting game for educational purposes only.</p>
+      </div>
+    </footer>
+  </body>
 </html>
